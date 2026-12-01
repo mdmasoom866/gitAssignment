@@ -16,12 +16,12 @@ def display_student(name, age, course):
     print("+--------------------------------+")
     print(f"|        STUDENT CARD            |")
     print("+--------------------------------+")
-    print(f"| NAME : {name}                   |")
-    print(f"| Age : {age}                       |")
-    print(f"| Course : {course}                |")
+    print(f"| NAME   :{name:>23}|")
+    print(f"| Age    :{age:>23}|")
+    print(f"| Course :{course:>23}|")
     print("+--------------------------------+")
 display_student("Rahul", 18, "B.Tech")
-
+display_student("priya", 20, "B.Tech")
 
 # ques- 3 square, cube , and Double 
 def claculate_square():
@@ -118,7 +118,71 @@ rectangle_details(10,5)
 # Section C — Default and Keyword Arguments
 
 # Q11. Personalized Greeting
-# def greet_user(name, message="welcome to python !"):
+def greet_user(name, message="welcome to python !"):
+    print(name)
+    print(message)
+greet_user("hello Rahul !","good morning !")
+greet_user("hello Priya !")
+greet_user("hello Aman !","Keep Learning !")
+
+
+
+# Q12. Electricity Bill Calculator
+
+def calculated_electricity_bill(units,rate=7):
+    return units*rate
+bill1 = calculated_electricity_bill(100)
+print("bill 1 : ",bill1)
+bill2 = calculated_electricity_bill(100,8)
+print("bill 2 : "bill2)
+bill3 = calculated_electricity_bill(rate=6,units=100)
+print("bill 3 :",bill3)
+
+
+# Q13. Employee Salary Calculator
+
+def calculate_salary(basic_salary, bonus=2000, deduction=500):
+    return (basic_salary+bonus)-deduction
+emp_1 = calculate_salary(25000)
+print("saalry of eploye 1: ",emp_1)
+emp_2 = calculate_salary(25000,3000)
+print("saalry of eploye 2: ",emp_2)
+emp_3 = calculate_salary(25000,3000,1000)
+print("saalry of eploye 3: ",emp_3)
+emp_4 = calculate_salary(basic_salary=25000,deduction=800,bonus=4000)
+print("saalry of eploye 4: ",emp_4)
+
+
+# Section D — Applying Functions with Previously Learned Topics
+
+
+# Q14. Number Digit Counter
+import math
+def count_digits(number):
+    digits=int(math.log10(number))+1
+    return digits
+
+count = count_digits(48262)
+print("Total digits:", count)
+
+
+# Q15. Sum of Digits :- 
+# Create a function named sum_of_digits(number) that returns the sum of all digits of the given number.
+sums = 0
+def sum_of_digits(number):
+    global sums
+    while number<=0:
+        digits = (number//10)%10
+        sums += digits
+        number -= 1
+    return sums
+result = sum_of_digits(482)
+print(result)
+
+
+
+
+
 
 
     
